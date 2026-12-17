@@ -1,5 +1,7 @@
 mod app;
+mod demo;
 mod header;
+mod models;
 mod navigation;
 mod sidebar;
 mod theme;

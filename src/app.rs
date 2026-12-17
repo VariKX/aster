@@ -1,17 +1,29 @@
+use crate::demo;
 use crate::header::header;
+use crate::models::Table;
 use crate::navigation::Navigation;
-use crate::sidebar::sidebar;
 use crate::theme::Theme;
 use gpui::{Context, Window, div, prelude::*, px};
+use std::collections::HashSet;
 
 pub struct Aster {
     active_navigation: Navigation,
+    pub(crate) tables: Vec<Table>,
+    pub(crate) collapsed: HashSet<String>,
 }
 
 impl Aster {
     pub fn new() -> Self {
         Self {
             active_navigation: Navigation::Explorer,
+            tables: demo::tables(),
+            collapsed: HashSet::new(),
+        }
+    }
+
+    pub(crate) fn toggle_branch(&mut self, id: &str) {
+        if !self.collapsed.remove(id) {
+            self.collapsed.insert(id.to_owned());
         }
     }
 
@@ -85,7 +97,7 @@ impl Render for Aster {
                     .flex_1()
                     .border_t_1()
                     .border_color(Theme::border())
-                    .child(sidebar())
+                    .child(self.sidebar(cx))
                     .child(
                         div()
                             .flex_1()
